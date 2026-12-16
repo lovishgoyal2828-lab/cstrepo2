@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Academic Performance Dashboard</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f0f4f8;
+      color: #1e293b;
+      margin: 0;
+      padding: 30px 15px;
+    }
+
+    #dashboard-container {
+      max-width: 900px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      text-align: center;
+      color: #0f172a;
+      font-size: 28px;
+      font-weight: 700;
+      margin-top: 0;
+      margin-bottom: 25px;
+      border-bottom: 2px solid #3b82f6;
+      padding-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 18px;
+      color: #1d4ed8;
+      margin-top: 0;
+      margin-bottom: 15px;
+    }
+
+    .flex-row {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .form-section {
+      flex: 1;
+      min-width: 280px;
+      background-color: #f8fafc;
+      padding: 20px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      height: 38px;
+      padding: 8px 12px;
+      font-size: 14px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      background-color: #ffffff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:hover,
+    input[type="number"]:hover,
+    select:hover,
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+      outline: none;
+    }
+
+    .inline-options {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+
+    .inline-options label {
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 0;
+      cursor: pointer;
+    }
+
+    .subject-list {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .subject-list li label {
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .btn-group {
+      text-align: center;
+      margin-top: 22px;
+    }
+
+    #calculate-btn {
+      background-color: #2563eb;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    #calculate-btn:hover {
+      background-color: #1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    #error-box {
+      display: none;
+      margin-top: 20px;
+      padding: 12px 16px;
+      background-color: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #f87171;
+      border-radius: 6px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    #result-card {
+      display: none;
+      margin-top: 25px;
+      padding: 20px;
+      background-color: #eff6ff;
+      border: 1px solid #93c5fd;
+      border-radius: 8px;
+    }
+
+    #result-card h3 {
+      margin-top: 0;
+      color: #1e3a8a;
+      border-bottom: 1px solid #bfdbfe;
+      padding-bottom: 8px;
+    }
+
+    .result-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .result-item {
+      flex: 1 1 240px;
+      background-color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 6px;
+      border: 1px solid #dbeafe;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div id="dashboard-container">
+    <h1>Student Academic Performance Dashboard</h1>
+
+    <form id="academic-form" onsubmit="event.preventDefault(); processPerformance();">
+      <div class="flex-row">
+        <div class="form-section">
+          <h2>Student Personal Details</h2>
+
+          <div class="form-group">
+            <label for="studentName">Student Name</label>
+            <input type="text" id="studentName" placeholder="Enter full name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="studentId">Student ID</label>
+            <input type="number" id="studentId" placeholder="Enter student ID" min="1" required>
+          </div>
+
+          <div class="form-group">
+            <label for="course">Course</label>
+            <select id="course" required>
+              <option value="BCA AI & ML">BCA AI &amp; ML</option>
+              <option value="B.Tech Computer Science">B.Tech Computer Science</option>
+              <option value="B.Sc Data Science">B.Sc Data Science</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Gender</label>
+            <div class="inline-options">
+              <label><input type="radio" name="gender" value="Male" checked> Male</label>
+              <label><input type="radio" name="gender" value="Female"> Female</label>
+              <label><input type="radio" name="gender" value="Other"> Other</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Enrolled Subjects</label>
+            <ul class="subject-list">
+              <li><label><input type="checkbox" name="subjects" value="Programming for AI" checked> Programming for AI</label></li>
+              <li><label><input type="checkbox" name="subjects" value="Web Technologies" checked> Web Technologies</label></li>
+              <li><label><input type="checkbox" name="subjects" value="Mathematics for AI" checked> Mathematics for AI</label></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h2>Subject Marks (Out of 100)</h2>
+
+          <div class="form-group">
+            <label for="marks1">Subject 1: Programming for AI</label>
+            <input type="number" id="marks1" placeholder="0 - 100" min="0" max="100" required>
+          </div>
+
+          <div class="form-group">
+            <label for="marks2">Subject 2: Web Technologies</label>
+            <input type="number" id="marks2" placeholder="0 - 100" min="0" max="100" required>
+          </div>
+
+          <div class="form-group">
+            <label for="marks3">Subject 3: Mathematics for AI</label>
+            <input type="number" id="marks3" placeholder="0 - 100" min="0" max="100" required>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button type="submit" id="calculate-btn">Calculate Academic Performance</button>
+      </div>
+    </form>
+
+    <div id="error-box"></div>
+
+    <div id="result-card">
+      <h3>Academic Performance Summary</h3>
+      <div class="result-grid" id="result-output"></div>
+    </div>
+  </div>
+
+  <script>
+    alert("Welcome to the Student Academic Performance Dashboard!");
+
+    let promptedName = prompt("Please enter the student's name:");
+    if (promptedName !== null && promptedName.trim() !== "") {
+      document.getElementById("studentName").value = promptedName.trim();
+    }
+
+    function processPerformance() {
+      let proceed = confirm("Do you want to calculate your academic performance?");
+      if (!proceed) {
+        return;
+      }
+
+      let name = document.getElementById("studentName").value.trim();
+      let id = document.getElementById("studentId").value;
+      let course = document.getElementById("course").value;
+      let genderElement = document.querySelector('input[name="gender"]:checked');
+      let gender = genderElement ? genderElement.value : "Not Specified";
+
+      let subjectNodes = document.querySelectorAll('input[name="subjects"]:checked');
+      let selectedSubjects = [];
+      subjectNodes.forEach(function(item) {
+        selectedSubjects.push(item.value);
+      });
+
+      let m1 = Number(document.getElementById("marks1").value);
+      let m2 = Number(document.getElementById("marks2").value);
+      let m3 = Number(document.getElementById("marks3").value);
+
+      let errorBox = document.getElementById("error-box");
+      let resultCard = document.getElementById("result-card");
+      let resultOutput = document.getElementById("result-output");
+
+      if (
+        isNaN(m1) || isNaN(m2) || isNaN(m3) ||
+        m1 < 0 || m1 > 100 ||
+        m2 < 0 || m2 > 100 ||
+        m3 < 0 || m3 > 100
+      ) {
+        resultCard.style.display = "none";
+        errorBox.style.display = "block";
+        errorBox.textContent = "Error: All subject marks must be valid numbers between 0 and 100.";
+        return;
+      }
+
+      errorBox.style.display = "none";
+
+      let totalMarks = m1 + m2 + m3;
+      let averageMarks = totalMarks / 3;
+      let passedAllSubjects = (m1 >= 40) && (m2 >= 40) && (m3 >= 40);
+
+      let grade = "";
+      if (!passedAllSubjects || averageMarks < 40) {
+        grade = "Fail";
+      } else if (averageMarks >= 90 && averageMarks <= 100) {
+        grade = "A+";
+      } else if (averageMarks >= 80 && averageMarks < 90) {
+        grade = "A";
+      } else if (averageMarks >= 70 && averageMarks < 80) {
+        grade = "B";
+      } else if (averageMarks >= 60 && averageMarks < 70) {
+        grade = "C";
+      } else {
+        grade = "D (Pass)";
+      }
+
+      let eligibilityStatus = passedAllSubjects
+        ? "Eligible for Next Semester (PASS)"
+        : "Not Eligible for Next Semester (FAIL)";
+
+      resultOutput.innerHTML =
+        "<div class='result-item'><strong>Student Name:</strong> " + name + "</div>" +
+        "<div class='result-item'><strong>Student ID:</strong> " + id + "</div>" +
+        "<div class='result-item'><strong>Course:</strong> " + course + "</div>" +
+        "<div class='result-item'><strong>Gender:</strong> " + gender + "</div>" +
+        "<div class='result-item'><strong>Subjects:</strong> " + (selectedSubjects.length > 0 ? selectedSubjects.join(", ") : "None") + "</div>" +
+        "<div class='result-item'><strong>Total Marks:</strong> " + totalMarks + " / 300</div>" +
+        "<div class='result-item'><strong>Average Marks:</strong> " + averageMarks.toFixed(2) + "%</div>" +
+        "<div class='result-item'><strong>Grade:</strong> " + grade + "</div>" +
+        "<div class='result-item'><strong>Result & Eligibility:</strong> " + eligibilityStatus + "</div>";
+
+      resultCard.style.display = "block";
+    }
+  </script>
+</body>
+</html>

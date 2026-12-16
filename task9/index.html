@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Grading System</title>
+</head>
+<body>
+  <h1>Student Grading System</h1>
+
+  <label for="studentName">Student Name:</label>
+  <input type="text" id="studentName" placeholder="Enter student name">
+  <br><br>
+
+  <label for="studentMarks">Marks (out of 100):</label>
+  <input type="number" id="studentMarks" placeholder="Enter marks">
+  <br><br>
+
+  <button type="button" onclick="calculateGrade()">Calculate Grade</button>
+
+  <div id="result"></div>
+
+  <script>
+    function calculateGrade() {
+      let name = document.getElementById("studentName").value.trim();
+      let marksInput = document.getElementById("studentMarks").value;
+      let resultDiv = document.getElementById("result");
+
+      if (name === "") {
+        resultDiv.innerHTML = "<p style='color: red;'>Error: Please enter the student's name.</p>";
+        return;
+      }
+
+      if (marksInput === "" || isNaN(marksInput)) {
+        resultDiv.innerHTML = "<p style='color: red;'>Error: Please enter valid numeric marks.</p>";
+        return;
+      }
+
+      let marks = Number(marksInput);
+
+      if (marks < 0 || marks > 100) {
+        resultDiv.innerHTML = "<p style='color: red;'>Error: Marks must be between 0 and 100.</p>";
+        return;
+      }
+
+      let grade = "";
+
+      if (marks >= 90 && marks <= 100) {
+        grade = "A+";
+      } else if (marks >= 80 && marks <= 89) {
+        grade = "A";
+      } else if (marks >= 70 && marks <= 79) {
+        grade = "B";
+      } else if (marks >= 60 && marks <= 69) {
+        grade = "C";
+      } else if (marks >= 40 && marks <= 59) {
+        grade = "D (Pass)";
+      } else {
+        grade = "Fail";
+      }
+
+      resultDiv.innerHTML =
+        "<h3>Result Summary</h3>" +
+        "<p><strong>Student Name:</strong> " + name + "</p>" +
+        "<p><strong>Marks Obtained:</strong> " + marks + " / 100</p>" +
+        "<p><strong>Grade:</strong> " + grade + "</p>";
+    }
+  </script>
+</body>
+</html>

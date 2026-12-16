@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>University Student Record Management System</title>
+</head>
+<body>
+  <script>
+    const students = [
+      { studentId: 1, name: "Aarav Sharma", marks: 85, attendance: 92 },
+      { studentId: 2, name: "Priya Verma", marks: 54, attendance: 78 },
+      { studentId: 3, name: "Rohan Mehta", marks: 72, attendance: 88 },
+      { studentId: 4, name: "Sneha Gupta", marks: 91, attendance: 95 },
+      { studentId: 5, name: "Kabir Singh", marks: 48, attendance: 70 }
+    ];
+
+    const studentWithId3 = students.find(function(student) {
+      return student.studentId === 3;
+    });
+    console.log("Student with ID 3:", studentWithId3);
+
+    const studentNames = students.map(function(student) {
+      return student.name;
+    });
+    console.log("All Student Names:", studentNames);
+
+    const passedStudents = students.filter(function(student) {
+      return student.marks >= 60;
+    });
+    console.log("Students with 60 or more marks:", passedStudents);
+
+    console.log("Student Name and Marks:");
+    students.forEach(function(student) {
+      console.log(student.name + " - " + student.marks);
+    });
+
+    const totalMarks = students.reduce(function(sum, student) {
+      return sum + student.marks;
+    }, 0);
+    console.log("Total Marks:", totalMarks);
+
+    const averageMarks = students.reduce(function(sum, student, index, array) {
+      sum += student.marks;
+      if (index === array.length - 1) {
+        return sum / array.length;
+      }
+      return sum;
+    }, 0);
+    console.log("Average Marks:", averageMarks);
+  </script>
+</body>
+</html>
